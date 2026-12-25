@@ -47,7 +47,7 @@ async function protocol() {
   return {
     at: sum.source.at, acc0: String(sum.paper.accumulator),
     start: his.startMs + i0 * his.intervalMs, step: his.intervalMs,
-    tvl: r(num(sum.balances.tvl) / 1e6, 2), lp: r(num(sum.paper.trackedLp ?? sum.balances.lp) / 1e6, 3), margin: r(num(sum.balances.margin) / 1e6, 3),
+    tvl: r(num(sum.balances.tvl) / 1e6, 2), lp: r(num(sum.paper.trackedLp ?? sum.balances.lp ?? sum.pools?.main?.trackedLpRaw) / 1e6, 3), margin: r(num(sum.balances.margin) / 1e6, 3),
     volume: r(num(sum.activity.volume) / 1e9, 2), open: sum.activity.open, fees: r(num(sum.fees.lifetime) / 1e6, 3),
     supply: r(num(sum.paper.supply) / 1e9, 5), staked: r(num(sum.paper.staked) / 1e9, 5),
     users: s.users[s.users.length - 1], trades: c.trades ? Math.round(c.trades[c.trades.length - 1]) : 0,
